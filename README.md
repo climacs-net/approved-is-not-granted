@@ -1,20 +1,36 @@
-# Approved Is Not Granted: build notes
+# GitHub Enterprise PIM — PIMScope
 
-*A lab for temporary GitHub Write access: what was recorded, what is simulated, and what is live.*
+**Just-in-Time Developer Access with Automated Revocation**
 
-These are the build notes behind **PIMScope** (<https://pimscope.climacs.net>), a small lab about just-in-time (JIT) Write access on GitHub Enterprise Cloud. The short essay is on my blog and is the canonical version:
-**<https://climacs.net/blog/approved-is-not-granted/>**
+*PIMScope is an independent engineering proof of concept for temporary repository access, approval workflows, permission verification and automated access removal. It implements Privileged Identity Management (PIM) concepts; it is not an official GitHub or Microsoft product.*
 
-These notes are the longer story: how it was built, what went wrong, and what is still unproven. The talk slides are a [PDF (15 slides, 1.1 MB)](https://climacs.net/blog/approved-is-not-granted/approved-is-not-granted-slides-2026-12.pdf).
+- Interactive site: <https://pimscope.climacs.net>
+- Article (canonical): **[GitHub Enterprise PIM — From Approval to Verified Revocation](https://climacs.net/blog/approved-is-not-granted/)**
+- Slides: [PDF, 15 slides](https://climacs.net/blog/approved-is-not-granted/approved-is-not-granted-slides-2026-12.pdf)
 
 ![Approval, access and removal are three different steps](images/three-steps.png)
 
-## The one-paragraph version
+## Approved is not granted
 
-I asked for 10 minutes of Write on a repository, approved the request in GitHub, and the run ended at `RECEIPT READY`. That proves an approval happened. It does not prove that Write was granted, that it expired, or that it was removed. I also approved my own request with a second account. So I built a site that keeps three things apart:
-- **what happened**: one recorded run;
-- **what would happen**: a simulation of the worker's own rules;
-- **what is happening**: a read-only view of the sandbox now.
+An approval is not the same as access, and access is not the same as verified removal. The first recorded run (Lab-003) stopped at the approval receipt. The second (Lab-004a, 14 December 2026) ran the whole lifecycle in a sandbox GitHub Enterprise organisation: the requester's push was refused, an approval led to verified Write on one repository, a push succeeded, the other repositories stayed Read, the worker automatically removed Write after the 10-minute lease expired, and the next push was refused. It was one run, with one operator holding both accounts; an AI agent submitted the request and the approval through the GitHub API on the operator's authorization.
+
+## Implementation and Validation Status
+
+| Capability | Evidence | Status |
+|---|---|---|
+| Lab-003: request, validation, environment approval and receipt | Run 48734068359, private repository | Recorded |
+| Lab-004a: request and approval mechanism | Issue #9, run 49275352232; submitted via the API by an AI agent on the operator's authorization | Verified (one run) |
+| Temporary Write granted through a dedicated team and confirmed | Lab-004a: worker ledger, GitHub audit log `team.add_member` by the worker App, independent read-back | **Verified** |
+| Push accepted during the lease; other repositories stay Read | Lab-004a: accepted push to the target; refused push to a second repository; independent permission samples | **Verified** |
+| Automatic removal after lease expiry | Lab-004a: GitHub audit log `team.remove_member` 4.5 s after expiry; Read seen by an observer 7.6 s after expiry; removal verified by the worker 8.4 s after expiry; no intervention | **Verified** (one run) |
+| Push refused after removal, same developer, same branch | Lab-004a: refused push; branch head unchanged | **Verified** |
+| Independent human approval | One operator with two GitHub accounts; in Lab-004a an AI agent submitted the request and the approval through the API on the operator's authorization | **Out of scope** for Lab-004a · **Pending validation** in Lab-004b |
+| Late pickup shortens Write; a worker outage delays removal; lost acknowledgements | The worker's code rules in the interactive simulation | Simulated |
+| Enterprise identity integration, scale, SIEM | Architecture proposal (chapter 8) | Designed (proposal) |
+
+PIMScope also provides a read-only view of the sandbox behind owner sign-in. The run records live in a private repository; the public evidence summary is [chapter 9](chapters/09-lab-004a.md).
+
+**Status vocabulary.** *Verified*: observed live and independently re-checked (GitHub API read-back, push result or GitHub audit log). *Recorded*: captured from a real run without an independent re-check. *Simulated*: produced by the worker's rules in the browser simulation, no GitHub change. *Designed*: specified as a design or proposal, not exercised live. *Pending validation*: planned live check not yet run. *Failed*: run and did not meet its criterion. *Out of scope*: deliberately not covered.
 
 ## Chapters
 
@@ -24,28 +40,13 @@ I asked for 10 minutes of Write on a repository, approved the request in GitHub,
 4. [The simulation and its surprises](chapters/04-simulation.md)
 5. [Going live without a write key](chapters/05-live-view.md)
 6. [Shipping it, and what production taught me](chapters/06-shipping.md)
-7. [The AI review board, honestly](chapters/07-ai-review-board.md)
-8. [What a real company would add, and what is still unproven](chapters/08-whats-next.md)
-
-## Claims at a glance
-
-The recorded run lives in a private repository, so you can't inspect it yourself. The Recorded rows below are my account of it, kept to what the run's log shows.
-
-| Claim | Evidence | Status |
-|---|---|---|
-| A developer requested 10 minutes of Write on one repository | GitHub issue and Actions run 48734068359 (private repository) | Recorded |
-| The request was validated and approved in a protected environment | The same run | Recorded |
-| The run ended at `RECEIPT READY` | The same run | Recorded |
-| Write was granted, expired and was removed | None | **Unproven** |
-| A push was refused after removal, by the same developer, on a branch where it had succeeded during Write | None | **Unproven** |
-| An independent person approved | No: I held both accounts | **Not true** |
-| A late start shortens Write; an outage delays removal | The worker's code rules, simulated | Simulated |
-| The sandbox's members and access right now | The read-only live view, deployed. After the redesign, owner sign-in and its data reads were checked in the server log against GitHub's own data | Live |
+7. [Engineering review and validation methodology](chapters/07-ai-review-board.md)
+8. [Enterprise architecture considerations and remaining validation scope](chapters/08-whats-next.md)
+9. [Lab-004a: the live lifecycle](chapters/09-lab-004a.md)
 
 ## About these notes
 
-- Written with AI assistance. Claude drafted, and Codex and Cursor reviewed; I edited and approved. See chapter 7.
+- Written with AI assistance (chapter 7). No private screenshots, internal addresses, account IDs or credentials are published here.
 - Diagrams come from the talk deck. The live-view table is sample data.
-- No private screenshots, internal addresses, account IDs or credentials are published here.
 
 © Gary Climacosa · [climacs.net](https://climacs.net)

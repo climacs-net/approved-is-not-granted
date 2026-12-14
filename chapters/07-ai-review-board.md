@@ -1,4 +1,4 @@
-# 7. The AI review board, honestly
+# 7. Engineering review and validation methodology
 
 I built this with three AI tools in fixed roles. This is the same pattern I described in [How I Run AI Agents Like an Engineering Review Board](https://climacs.net/blog/multiple-AI-agents/).
 
