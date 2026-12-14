@@ -12,7 +12,7 @@ After the honest gap in chapter 1, I needed a way to talk about the lab without 
 
 ![Three views of the lab](../images/three-views.png)
 
-The recorded view shows the run as a ladder that stops with a dashed line: **evidence ends here**. Everything the recording doesn't contain sits below it in a dashed "not recorded" box.
+The recorded view shows the run as a ladder that stops with a dashed line: **evidence ends here**. Everything the recording doesn't contain sits in a dashed "not recorded" box beside it.
 
 ![What the recording shows, and where it stops](../images/evidence-ends-here.png)
 

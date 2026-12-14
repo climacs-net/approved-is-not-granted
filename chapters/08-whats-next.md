@@ -32,4 +32,5 @@ At company scale I would keep a custom worker with org-wide write permission as 
 
 - PIMScope: <https://pimscope.climacs.net>
 - The essay (canonical): <https://climacs.net/blog/approved-is-not-granted/>
+- The slides (PDF): <https://climacs.net/blog/approved-is-not-granted/approved-is-not-granted-slides-2026-12.pdf>
 - The review-board pattern: <https://climacs.net/blog/multiple-AI-agents/>

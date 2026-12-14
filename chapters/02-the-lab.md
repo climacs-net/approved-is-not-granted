@@ -6,7 +6,7 @@ The sandbox is a GitHub Enterprise Cloud trial organization with three private r
 - `terraform-platform`, the repository you can ask for temporary Write on;
 - `application-backend`, which stays Read-only as a baseline for comparison. (Lab-003 didn't capture a grant, so it didn't verify that scoping.)
 
-![How the lab works](../images/three-steps.png)
+![Approval, access and removal are three different steps](../images/three-steps.png)
 
 ## The flow
 

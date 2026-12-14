@@ -5,7 +5,7 @@
 These are the build notes behind **PIMScope** (<https://pimscope.climacs.net>), a small lab about just-in-time (JIT) Write access on GitHub Enterprise Cloud. The short essay is on my blog and is the canonical version:
 **<https://climacs.net/blog/approved-is-not-granted/>**
 
-These notes are the longer story: how it was built, what went wrong, and what is still unproven.
+These notes are the longer story: how it was built, what went wrong, and what is still unproven. The talk slides are a [PDF (15 slides, 1.1 MB)](https://climacs.net/blog/approved-is-not-granted/approved-is-not-granted-slides-2026-12.pdf).
 
 ![Approval, access and removal are three different steps](images/three-steps.png)
 
@@ -28,6 +28,8 @@ I asked for 10 minutes of Write on a repository, approved the request in GitHub,
 8. [What a real company would add, and what is still unproven](chapters/08-whats-next.md)
 
 ## Claims at a glance
+
+The recorded run lives in a private repository, so you can't inspect it yourself. The Recorded rows below are my account of it, kept to what the run's log shows.
 
 | Claim | Evidence | Status |
 |---|---|---|
